@@ -1,1 +1,1 @@
-docker compose exec -u www-data app php artisan migrate
+docker  exec -it -u www-data laravel_app bash
