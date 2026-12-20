@@ -28,6 +28,15 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'zet_gtfs' => [
+        'url' => env('ZET_GTFS_URL', 'https://www.zet.hr/gtfs-scheduled/latest'),
+        'connect_timeout' => 10,
+        'timeout' => 180,
+        'attempts' => 3,
+        'retry_delay_ms' => 2000,
+        'max_uncompressed_bytes' => 1073741824,
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
