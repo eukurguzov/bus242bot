@@ -1,1 +1,15 @@
 docker  exec -it -u www-data laravel_app bash
+
+TOKEN=$(grep '^TELEGRAM_BOT_TOKEN=' .env | cut -d= -f2-)
+SECRET=$(grep '^TELEGRAM_WEBHOOK_SECRET=' .env | cut -d= -f2-)
+BASE=$(grep '^TELEGRAM_NGROK=' .env | cut -d= -f2-)
+
+curl -sS "https://api.telegram.org/bot${TOKEN}/setWebhook" \
+  --data-urlencode "url=${BASE}/api/telegram/webhook" \
+  --data-urlencode "secret_token=${SECRET}"
+
+A successful call returns {"ok":true,"result":true,"description":"Webhook was set"}.
+
+To check the registration:
+
+curl -sS "https://api.telegram.org/bot${TOKEN}/getWebhookInfo"

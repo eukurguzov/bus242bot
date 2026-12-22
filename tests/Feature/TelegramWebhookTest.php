@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\TelegramController;
 use App\Services\BusDepartureService;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
@@ -47,15 +48,15 @@ class TelegramWebhookTest extends TestCase
 
         Http::assertSent(fn (Request $request): bool => $request->url() === self::SEND_MESSAGE_URL
             && $request['chat_id'] === 123
-            && $request['text'] === "🚌 ZET 242\n\nNext departures:\n\n07:15 07:45 08:15");
+            && $request['text'] === "🚌 ZET 242\n\nNext departures:\n\n".implode(TelegramController::RESULT_SEPARATOR, ['07:15', '07:45', '08:15']));
     }
 
-    public function test_it_asks_for_five_departures_for_the_configured_home_stop(): void
+    public function test_it_asks_for_the_departure_limit_for_the_configured_home_stop(): void
     {
         $this->mock(BusDepartureService::class, function (MockInterface $mock): void {
             $mock->shouldReceive('getNextDepartures')
                 ->once()
-                ->with('HOME', Mockery::type(CarbonInterface::class), 5)
+                ->with('HOME', Mockery::type(CarbonInterface::class), TelegramController::DEPARTURE_LIMIT)
                 ->andReturn(collect());
         });
 

@@ -8,6 +8,8 @@ services:
         WWW_GID: ${WWW_GID:-1000}
     image: laravel-app-php:8.5
     container_name: laravel_app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     restart: unless-stopped
     working_dir: /var/www/html
     volumes:

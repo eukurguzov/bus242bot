@@ -13,7 +13,9 @@ use Illuminate\Support\Facades\Log;
 
 class TelegramController extends Controller
 {
-    private const DEPARTURE_LIMIT = 5;
+    public const int DEPARTURE_LIMIT = 2;
+
+    public const string RESULT_SEPARATOR = ' | ';
 
     public function handle(Request $request, BusDepartureService $departures): JsonResponse
     {
@@ -66,7 +68,7 @@ class TelegramController extends Controller
 
         $times = $nextDepartures
             ->map(fn (array $departure): string => $departure['departs_at']->format('H:i'))
-            ->implode(' ');
+            ->implode(self::RESULT_SEPARATOR);
 
         return "🚌 ZET 242\n\nNext departures:\n\n{$times}";
     }
