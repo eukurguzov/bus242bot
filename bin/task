@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# Ensure tasks/tasks.md exists
+if [ ! -f "tasks/tasks.md" ]; then
+    echo "Error: tasks/tasks.md not found!"
+    exit 1
+fi
+
+PROMPT="Read the file tasks/tasks.md. Find the first uncompleted task, implement it in this Laravel project, and provide a brief explanation of the changes made. Do not run tests or automated loops—just write the code, explain it briefly, and stop so I can review it."
+
+echo "Running Claude for the next task..."
+claude "$PROMPT"

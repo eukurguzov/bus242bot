@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Log;
 class TelegramController extends Controller
 {
     public const int DEPARTURE_LIMIT = 2;
+
     public const string RESULT_SEPARATOR = ' | ';
 
     public function handle(Request $request, BusDepartureService $departures): JsonResponse
