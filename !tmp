@@ -13,3 +13,5 @@ A successful call returns {"ok":true,"result":true,"description":"Webhook was se
 To check the registration:
 
 curl -sS "https://api.telegram.org/bot${TOKEN}/getWebhookInfo"
+
+docker exec -u www-data laravel_app vendor/bin/pest --filter="another season"
