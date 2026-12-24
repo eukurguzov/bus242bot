@@ -1,8 +1,8 @@
 FROM php:8.4-fpm-alpine
 
-RUN apk add --no-cache nginx libpq unzip \
- && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS postgresql-dev \
- && docker-php-ext-install pdo_pgsql opcache \
+RUN apk add --no-cache nginx libpq libzip unzip \
+ && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS postgresql-dev libzip-dev \
+ && docker-php-ext-install pdo_pgsql opcache zip \
  && apk del .build-deps \
  && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 

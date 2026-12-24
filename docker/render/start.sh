@@ -13,4 +13,7 @@ fi
 chown -R www-data:www-data storage bootstrap/cache
 
 php-fpm -D
+
+su -s /bin/sh www-data -c 'php artisan zet:import-gtfs' &
+
 exec nginx -g 'daemon off;'
