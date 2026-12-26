@@ -4,7 +4,7 @@ use App\Enums\MatchStatus;
 use App\Models\FootballMatch;
 use App\Models\Season;
 use App\Models\SeasonTeam;
-use App\Services\FixtureGenerator;
+use App\Services\FantasyFootball\FixtureGenerator;
 
 it('schedules six rounds of two matches for four teams', function () {
     $rounds = (new FixtureGenerator)->schedule([1, 2, 3, 4]);

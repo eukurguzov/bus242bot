@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Services;
+namespace App\Services\FantasyFootball;
 
 use App\Enums\MatchStatus;
 use App\Models\FootballMatch;
